@@ -1,65 +1,64 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, Shield, Layers, KeyRound, Database } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="flex-1 flex flex-col items-center justify-center p-6 md:p-12 text-center">
+      <div className="max-w-2xl space-y-8 my-auto py-16">
+        <div className="space-y-4">
+          <div className="inline-flex items-center gap-2 text-xs text-neutral-500 font-mono">
+            <Shield className="w-3.5 h-3.5" />
+            <span>Auth.js v5 · Prisma · Next.js</span>
+          </div>
+
+          <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-neutral-100 leading-[1.15]">
+            RBAC Dashboard
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="max-w-lg mx-auto text-neutral-400 text-sm leading-relaxed">
+            Role-based access control with middleware route protection,
+            granular permissions, and audit logging.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <Link href="/dashboard">
+            <Button className="bg-neutral-100 text-neutral-900 hover:bg-white text-sm px-6 py-5 font-medium group">
+              <span>Open Dashboard</span>
+              <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-0.5" />
+            </Button>
+          </Link>
+          <Link href="/login">
+            <Button variant="outline" className="border-neutral-800 text-neutral-300 hover:bg-neutral-900 text-sm px-6 py-5">
+              Sign In
+            </Button>
+          </Link>
         </div>
-      </main>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-px bg-neutral-800 rounded-lg overflow-hidden mt-12">
+          <div className="bg-neutral-950 p-5 space-y-2">
+            <Layers className="w-4 h-4 text-neutral-500" />
+            <p className="text-sm font-medium text-neutral-200">Middleware Guard</p>
+            <p className="text-xs text-neutral-500 leading-relaxed">
+              Routes are protected at the edge before server components render.
+            </p>
+          </div>
+          <div className="bg-neutral-950 p-5 space-y-2">
+            <KeyRound className="w-4 h-4 text-neutral-500" />
+            <p className="text-sm font-medium text-neutral-200">Role Permissions</p>
+            <p className="text-xs text-neutral-500 leading-relaxed">
+              Admin, Editor, and Viewer roles with isolated access scopes.
+            </p>
+          </div>
+          <div className="bg-neutral-950 p-5 space-y-2">
+            <Database className="w-4 h-4 text-neutral-500" />
+            <p className="text-sm font-medium text-neutral-200">Audit Trail</p>
+            <p className="text-xs text-neutral-500 leading-relaxed">
+              Every action is logged — sign-ins, mutations, and access denials.
+            </p>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
